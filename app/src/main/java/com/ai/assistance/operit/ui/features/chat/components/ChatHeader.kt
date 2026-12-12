@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.PictureInPicture
 import androidx.compose.material.icons.rounded.Person
@@ -37,6 +38,7 @@ fun ChatHeader(
         onToggleChatHistorySelector: () -> Unit,
         modifier: Modifier = Modifier,
         onLaunchFloatingWindow: () -> Unit = {},
+        onNewChat: () -> Unit = {},
         isFloatingMode: Boolean = false,
         historyIconColor: Int? = null,
         pipIconColor: Int? = null,
@@ -115,6 +117,30 @@ fun ChatHeader(
                                                 modifier = Modifier.size(20.dp)
                                         )
                                 }
+                        }
+                }
+
+                // 新建对话按钮（从历史会话页面移至主界面）
+                Box(
+                        modifier =
+                                Modifier.size(32.dp)
+                                        .background(
+                                                color = Color.Transparent,
+                                                shape = CircleShape
+                                        )
+                ) {
+                        IconButton(
+                                onClick = onNewChat,
+                                modifier = Modifier.matchParentSize()
+                        ) {
+                                Icon(
+                                        imageVector = Icons.Default.Add,
+                                        contentDescription = stringResource(R.string.new_chat),
+                                        tint =
+                                                MaterialTheme.colorScheme.onSurface
+                                                        .copy(alpha = 0.7f),
+                                        modifier = Modifier.size(20.dp)
+                                )
                         }
                 }
 
