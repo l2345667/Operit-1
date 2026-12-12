@@ -157,6 +157,15 @@ fun ChatScreenHeader(
                 modifier = Modifier.weight(1f),
                 isFloatingMode = isFloatingMode,
                 onLaunchFloatingWindow = launchFloatingWindow,
+                onNewChat = {
+                    // 依据当前活跃角色卡/群组绑定新对话
+                    when (val prompt = activePrompt) {
+                        is ActivePrompt.CharacterGroup ->
+                            actualViewModel.createNewChat(null, prompt.id)
+                        is ActivePrompt.CharacterCard ->
+                            actualViewModel.createNewChat(activeCharacterCard?.name, null)
+                    }
+                },
                 historyIconColor = chatHeaderHistoryIconColor,
                 pipIconColor = chatHeaderPipIconColor,
                 runningTaskCount = activeStreamingChatIds.size,
