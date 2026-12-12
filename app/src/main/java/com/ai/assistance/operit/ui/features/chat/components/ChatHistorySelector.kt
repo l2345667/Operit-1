@@ -1925,29 +1925,14 @@ fun ChatHistorySelector(
             }
         }
 
-        // 新建对话按钮
+        // 新建分组按钮（"新建对话"按钮已移至主界面顶栏）
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.End,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Button(
-                onClick = {
-                    val (characterCardName, characterGroupId) = resolveBindingForCreate(
-                        historyDisplayMode = historyDisplayMode,
-                        activePrompt = activePrompt,
-                        activeCharacterCardName = activeCharacterCardName
-                    )
-                    onNewChat(characterCardName, characterGroupId)
-                },
-                modifier = Modifier.weight(1f)
-            ) {
-                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.new_chat))
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(stringResource(R.string.new_chat))
-            }
             IconButton(
                 onClick = { showNewGroupDialog = true },
                 modifier = Modifier.size(40.dp)
